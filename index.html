@@ -2,48 +2,73 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>soy.ad: görsel üreticilerinin kazandığı yer</title>
-<meta name="description" content="Yalnız fotoğraf ve görsel. Reklam yok, algoritma yok. Üretici, soy.ad'da kendisini takip eden her yeni üye için sabit bir ücret alır. Üretici listesi açıldı.">
+<meta name="description" content="Yalnız fotoğraf ve görsel. Reklam yok, algoritma yok. Üretici, soy.ad'da kendisini takip eden her yeni üye için bir kez 10 TL alır (vergi kesintisi öncesi). Üretici listesi açıldı.">
+<meta name="theme-color" content="#0c0c0d">
+<link rel="canonical" href="https://soy.ad/">
+<link rel="icon" href="/simge.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/simge-180.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="soy.ad">
+<meta property="og:locale" content="tr_TR">
 <meta property="og:title" content="soy.ad: görsel üreticilerinin kazandığı yer">
 <meta property="og:description" content="Yalnız fotoğraf ve görsel. Reklam yok, algoritma yok. Üretici listesi açıldı.">
 <meta property="og:url" content="https://soy.ad/">
+<meta property="og:image" content="https://soy.ad/onizleme.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="soy.ad: örnek bir gönderi, kıyıda gün batımı fotoğrafı">
+<meta name="twitter:card" content="summary_large_image">
 <style>
-  /* soy.ad ana sayfası = üretici bekleme listesi (22 Ara 2026). Metinler onaylı kararlardan (duflat.com/settings):
-     ücret RAKAMI yazılmaz · dil üçüncü kişi ("üretici kazanır"). Kayıt: duflat sunucusu POST /soyad/bekleme.
+  /* soy.ad ana sayfası = üretici bekleme listesi. Görünüş ürünle aynı ("sade siyah"); cümleler onaylı kararlardan.
+     Kaynağı ve yayını: uygulama deposu, araclar/soy-yayin.cjs (elle değiştirilmez). Kayıt: duflat sunucusu POST /soyad/bekleme.
      Supabase anahtarı buraya KONMAZ. Emaildeki link: soy.ad/?k=ETIKET → kayıtta "kaynak" olur. */
-  :root{--ink:#17211d;--ink2:#46534d;--muted:#66736c;--bg:#fbfcfa;--line:#dde4df;--ana:#0f6b4f;--ana2:#0b5540;--acik:#e9f3ee;--hata:#b3261e;
-    --font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  :root{color-scheme:dark;--zemin:#0c0c0d;--yuzey:#1b1b1d;--yuzey-ust:#2a2a2d;--yazi:#f2f2f4;--soluk:#a1a1a8;--cizgi:#2e2e32;--tehlike:#ff8278;
+    --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
   *,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
-  body{font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.55;-webkit-font-smoothing:antialiased}
-  .w{max-width:1040px;margin:0 auto;padding:0 20px}
-  .ust{padding:20px 0;font-weight:800;font-size:20px}
-  .ana{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:start;padding:44px 0 64px}
-  h1{font-size:clamp(34px,5.4vw,56px);line-height:1.08;letter-spacing:-.025em;font-weight:800;text-wrap:balance}
-  .giris{font-size:19px;color:var(--ink2);margin-top:20px;max-width:34em}
-  form,.tamam{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
-  h2{font-size:22px;letter-spacing:-.01em;line-height:1.25}
-  form p.a{color:var(--ink2);font-size:15px;margin-top:6px}
-  label{display:block;font-weight:600;font-size:15px;margin-top:16px}
-  input{display:block;width:100%;height:48px;margin-top:6px;padding:0 14px;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid #8b9892;border-radius:10px}
-  input:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid rgba(15,107,79,.35);outline-offset:2px}
-  input[aria-invalid=true]{border-color:var(--hata)}
-  .h{color:var(--hata);font-size:14px;margin-top:5px}
+  html{background:var(--zemin);-webkit-text-size-adjust:100%;text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+  body{font:400 17px/1.5 var(--font);color:var(--yazi);-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
+  a{color:inherit}
+  .w{max-width:1000px;margin:0 auto;padding:0 20px}
+  .ust{padding:14px 0;font-weight:700;font-size:20px;line-height:1.4;letter-spacing:-.01em}
+  .ana{padding:10px 0 56px}
+  h1{font-size:30px;line-height:1.15;letter-spacing:-.01em;font-weight:700;text-wrap:balance}
+  h2{font-size:20px;line-height:1.25;letter-spacing:-.01em;font-weight:600}
+  h3{font-size:17px;line-height:1.35;font-weight:600}
+  .giris{color:var(--soluk);margin-top:8px}
+  form,.tamam{background:var(--yuzey);border-radius:16px;padding:20px;margin-top:20px}
+  form p.a{color:var(--soluk);font-size:15px;line-height:1.45;margin-top:4px}
+  label{display:block;font-weight:600;font-size:15px;margin-top:14px}
+  input{display:block;width:100%;height:50px;margin-top:6px;padding:0 14px;font:inherit;color:var(--yazi);background:var(--yuzey-ust);border:0;border-radius:12px;-webkit-appearance:none;appearance:none}
+  input::placeholder{color:var(--soluk);opacity:1}
+  :focus-visible{outline:2px solid var(--yazi);outline-offset:2px}
+  input[aria-invalid=true]{outline:2px solid var(--tehlike);outline-offset:0}
+  .h{color:var(--tehlike);font-size:15px;line-height:1.4;margin-top:6px}
   .gizli{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-  button{width:100%;height:50px;margin-top:20px;border:0;border-radius:10px;background:var(--ana);color:#fff;font:inherit;font-weight:700;cursor:pointer}
-  button:hover{background:var(--ana2)} button[disabled]{opacity:.65;cursor:default}
-  .kvk{font-size:13.5px;color:var(--muted);margin-top:14px}
-  .tamam:focus{outline:none}
-  .tamam{background:var(--acik);border-color:#bcd9cc} .tamam p{margin-top:8px;color:var(--ink2)}
-  .oz{border-top:1px solid var(--line);padding:52px 0 24px}
-  .oz ul{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:34px 56px;margin-top:30px}
-  .oz h3{font-size:18px} .oz li p{color:var(--ink2);margin-top:4px}
-  .oz h2,.nasil h2{font-size:28px}
-  .nasil{border-top:1px solid var(--line);margin-top:36px;padding:52px 0 64px}
-  .nasil p{color:var(--ink2);font-size:17px;margin-top:14px;max-width:42em}
-  footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:14px}
+  button{width:100%;height:50px;margin-top:18px;border:0;border-radius:12px;background:var(--yazi);color:var(--zemin);font:inherit;font-weight:600;cursor:pointer;touch-action:manipulation;transition:transform .12s,opacity .12s}
+  button:active{transform:scale(.98);opacity:.85} button[disabled]{opacity:.4;cursor:default}
+  .guven{font-size:15px;line-height:1.45;margin-top:14px}
+  .kvk{font-size:13px;line-height:1.5;color:var(--soluk);margin-top:12px}
+  .tamam:focus{outline:none} .tamam p{margin-top:8px;color:var(--soluk)}
+  figure{max-width:320px;margin:40px auto 0}
+  figure img{display:block;width:100%;height:auto;border-radius:20px;border:1px solid var(--cizgi)}
+  figcaption{font-size:13px;color:var(--soluk);text-align:center;margin-top:10px}
+  .bol{border-top:1px solid var(--cizgi);padding:40px 0}
+  .bol h2{font-size:24px}
+  .bol>p{color:var(--soluk);margin-top:12px;max-width:40em}
+  .oz ul{list-style:none;display:grid;gap:22px;margin-top:24px}
+  .oz li p{color:var(--soluk);margin-top:2px}
+  footer{padding:8px 0 40px;color:var(--soluk);font-size:13px;text-align:center}
   [hidden]{display:none!important}
-  @media(max-width:800px){.ana{grid-template-columns:1fr;gap:32px;padding:20px 0 48px}.giris{font-size:17.5px;margin-top:14px}.oz ul{grid-template-columns:1fr;gap:24px}.oz,.nasil{padding-top:40px}form,.tamam{padding:20px}}
+  @media(min-width:800px){
+    .ust{padding:22px 0}
+    .ana{display:grid;grid-template-columns:minmax(0,1fr) 320px;column-gap:88px;align-items:start;padding:32px 0 72px}
+    h1{font-size:44px} .giris{font-size:19px;margin-top:14px} form,.tamam{padding:28px;margin-top:28px;max-width:520px}
+    figure{margin:0} .oz ul{grid-template-columns:1fr 1fr;gap:30px 56px} .bol{padding:56px 0}
+  }
+  @media(prefers-reduced-motion:reduce){button{transition:none}button:active{transform:none}}
 </style>
 </head>
 <body>
@@ -53,9 +78,7 @@
     <section class="ana">
       <div>
         <h1>soy.ad'da üretici, takipçisinden kazanır</h1>
-        <p class="giris">Yalnız fotoğraf ve görsel paylaşılan yeni bir ağ. Instagram'da en çok istenen ama alınamayan özellikler burada olacak. Üretici Instagram'ı bırakmaz, ikisini yan yana kullanır.</p>
-      </div>
-      <div>
+        <p class="giris">Yalnız fotoğraf ve görsel paylaşılan yeni bir ağ.</p>
         <form id="f" novalidate>
           <h2>Üretici listesine katıl</h2>
           <p class="a">Instagram'da 1.000 ve üzeri takipçisi olan üreticiler için. Üretici hiçbir ücret ödemez.</p>
@@ -68,25 +91,32 @@
           <div class="gizli" aria-hidden="true"><label for="site">Bu alanı boş bırak</label><input id="site" name="site" tabindex="-1" autocomplete="off"></div>
           <button type="submit" id="b">Listeye katıl</button>
           <p class="h" id="g-h" role="alert" hidden></p>
-          <p class="kvk">Kullanıcı adı ve e-posta yalnız soy.ad'ın açılışını haber vermek için saklanır, kimseyle paylaşılmaz. Sayfaya hangi linkten gelindiği de kaydedilir. Kayıtlar yurt dışındaki bir sunucuda durur. Veriden soy.ad'ın kurucusu sorumludur; şirket kurulunca sorumluluk şirkete geçer ve listedekilere bildirilir. Silinmesini isteyen, Instagram'da <a href="https://www.instagram.com/soy.ad_/" rel="noopener" style="color:inherit">@soy.ad_</a> hesabına yazar.</p>
+          <p class="guven">Şifre, belge ve para istenmez. Doğrulama için biyografiye kısa bir kod yazılır, sonra silinir.</p>
+          <p class="kvk">Kullanıcı adı ve e-posta yalnız soy.ad'ın açılışını haber vermek için saklanır, kimseyle paylaşılmaz. Sayfaya hangi linkten gelindiği de kaydedilir. Kayıtlar yurt dışındaki bir sunucuda durur. Veriden soy.ad'ın kurucusu sorumludur; şirket kurulunca sorumluluk şirkete geçer ve listedekilere bildirilir. Silinmesini isteyen, Instagram'da <a href="https://www.instagram.com/soy.ad_/" rel="noopener">@soy.ad_</a> hesabına yazar.</p>
         </form>
-        <div class="tamam" id="t" tabindex="-1" hidden><h2>Listeye eklendi</h2><p>Açılış yaklaşınca yazdığın adrese e-posta gelecek.</p></div>
+        <div class="tamam" id="t" tabindex="-1" hidden><h2>Listeye eklendi</h2><p>Açılış yaklaşınca yazdığın adrese e-posta gelecek.</p><p>Burada görmek istediğin bir üretici varsa bu sayfayı ona gönder.</p></div>
       </div>
+      <figure>
+        <img src="/ekran.webp" width="780" height="1880" loading="lazy" decoding="async" alt="Örnek üretici profili: adı, tanıtımı, üç linki ve fotoğrafları">
+        <figcaption>Örnek üretici profili</figcaption>
+      </figure>
     </section>
-    <section class="oz">
+    <section class="bol oz">
       <h2>Açıldığında üreticiyi bekleyenler</h2>
+      <p>Instagram'da en çok istenen ama alınamayan özellikler burada olacak. Üretici Instagram'ı bırakmaz, ikisini yan yana kullanır.</p>
       <ul>
-        <li><h3>Her takipçi için sabit ücret</h3><p>Üretici, soy.ad'da kendisini takip eden her yeni üye için sabit bir ücret alır. Kazanmak için ilk takipçi yeter.</p></li>
+        <li><h3>Her takipçi için sabit ücret</h3><p>Üretici, soy.ad'da kendisini takip eden her yeni üye için bir kez 10 TL alır (vergi kesintisi öncesi). Kazanmak için ilk takipçi yeter.</p></li>
         <li><h3>Her mesaj için ödeme</h3><p>Üyenin gönderdiği her mesaj üreticiye kazandırır. Okumak ya da cevap yazmak zorunlu değildir.</p></li>
-        <li><h3>4K görsel</h3><p>Görseller Instagram'dakinden 12 kat daha ayrıntılı yayınlanır.</p></li>
+        <li><h3>Biyografi için tek link</h3><p>Profilin en üstünde tıklanabilir linkler, altında işler durur. Üretici, her linke kaç kişinin tıkladığını görür.</p></li>
         <li><h3>Her gönderide tıklanabilir link</h3><p>Mağaza, YouTube ya da blog linki doğrudan gönderinin açıklamasına konur.</p></li>
+        <li><h3>4K görsel</h3><p>Görseller Instagram'dakinden 12 kata kadar daha ayrıntılı yayınlanır.</p></li>
         <li><h3>Reklam yok, algoritma yok</h3><p>Gönderi her takipçinin akışına düşer. Sıralama yalnız zamana göredir.</p></li>
-        <li><h3>Gerçek takipçi</h3><p>Takip eden ve yorum yazan herkes ödeyen gerçek üyedir. Bot ve trol olmaz.</p></li>
+        <li><h3>Gerçek takipçi</h3><p>Takip eden ve yorum yazan herkes ödeyen gerçek üyedir.</p></li>
       </ul>
     </section>
-    <section class="nasil">
+    <section class="bol">
       <h2>Ne zaman açılıyor?</h2>
-      <p>soy.ad henüz açılmadı; önce üreticiler toplanıyor. Yeterli sayıda üretici katılınca listedekilere haber verilir. Açılış günü üreticiler paylaşıma başlar, takipçileri de aynı gün üye olabilir.</p>
+      <p>soy.ad 200 üreticiyle açılır; üyeler boş bir yere gelmesin diye. Açılış yaklaşınca listedekilere haber verilir. Açılış günü üreticiler paylaşıma başlar, takipçileri de aynı gün üye olabilir.</p>
     </section>
   </main>
   <footer>soy.ad</footer>
